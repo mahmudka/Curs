@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Allied Testing | FX Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-group">
+                <div class="logo-text">Allied Testing</div>
+                <div class="logo-underline"></div>
+            </div>
+            <div class="app-title">FX Converter</div>
+        </header>
+
+        <main>
+            <!-- Main Converter Card -->
+            <section class="main-card">
+                <span class="diamond-motif">◆</span>
+                
+                <div class="form-group">
+                    <label>Amount to Convert</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="amount-input" value="1,000.00">
+                    </div>
+                </div>
+
+                <div class="converter-controls">
+                    <div class="select-group">
+                        <label>From</label>
+                        <select id="from-currency"></select>
+                    </div>
+
+                    <button class="swap-btn" id="swap-btn" title="Swap Currencies">↕</button>
+
+                    <div class="select-group">
+                        <label>To</label>
+                        <select id="to-currency"></select>
+                    </div>
+                </div>
+
+                <button class="convert-btn" id="convert-btn">CONVERT</button>
+
+                <div class="result-container">
+                    <div class="result-value" id="result-display">= 🇲🇩 L 17,845.20</div>
+                    <div class="rate-info" id="rate-info">1 USD = 17.8452 MDL</div>
+                </div>
+            </section>
+
+            <!-- All Rates Table -->
+            <section class="rates-table-card">
+                <label style="text-align: center; margin-bottom: 1.5rem;">All Rates</label>
+                <div class="table-header">
+                    <span style="color: var(--text-gray); font-size: 0.8rem;">CURRENCY</span>
+                    <span style="color: var(--text-gray); font-size: 0.8rem;">RATE</span>
+                </div>
+                <div id="rates-table-body">
+                    <!-- Rows injected by JS -->
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div>Powered by Frankfurter API · Allied Testing Internal Tool</div>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <span id="last-update">Last Update: Loading...</span>
+                <button class="refresh-btn" id="refresh-btn">🔄 Refresh</button>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

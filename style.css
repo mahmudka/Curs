@@ -1,0 +1,320 @@
+/* 
+  Allied Testing FX Converter - Global Design System
+  Branding: Allied Testing (alliedtesting.com)
+*/
+
+:root {
+  --bg-color: #1C0D0B;        /* Dark Maroon/Chocolate */
+  --card-color: #2D1815;      /* Darker Brown Panel */
+  --accent-orange: #8E4A3B;   /* Rust/Terracotta from screenshot */
+  --accent-blue: #5C3A35;     /* Muted secondary */
+  --text-white: #FFFFFF;
+  --text-gray: #A68B88;
+  --success-color: #2ECC71;
+  --font-main: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --corner-radius: 12px;
+  --glow-orange: 0 10px 30px rgba(142, 74, 59, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-white);
+  font-family: var(--font-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Layout Containers */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 0 2rem;
+}
+
+/* Header Styles */
+header {
+  padding: 2rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-group {
+  position: relative;
+}
+
+.logo-text {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.logo-underline {
+  height: 3px;
+  background-color: var(--accent-orange);
+  width: 80px;
+  margin-top: 4px;
+}
+
+.app-title {
+  color: var(--accent-orange);
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+
+/* Main Card */
+.main-card {
+  background-color: var(--card-color);
+  border-radius: var(--corner-radius);
+  padding: 3rem;
+  box-shadow: var(--glow-orange);
+  border: 1px solid rgba(242, 101, 34, 0.2);
+  margin-bottom: 2rem;
+  position: relative;
+  text-align: center;
+}
+
+.diamond-motif {
+  font-size: 2.5rem;
+  color: var(--accent-orange);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+/* Form Elements */
+.form-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+label {
+  color: var(--text-gray);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+input[type="text"] {
+  width: 100%;
+  background-color: var(--bg-color);
+  border: 2px solid transparent;
+  border-radius: var(--corner-radius);
+  padding: 1.2rem;
+  color: var(--text-white);
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent-blue);
+}
+
+.converter-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.select-group {
+  flex: 1;
+}
+
+select {
+  width: 100%;
+  background-color: var(--bg-color);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 0.8rem;
+  color: var(--text-white);
+  border-radius: var(--corner-radius);
+  font-size: 1rem;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1em;
+}
+
+.swap-btn {
+  background-color: var(--bg-color);
+  color: var(--text-white);
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 0.2rem;
+}
+
+.swap-btn:hover {
+  background-color: var(--accent-blue);
+  transform: rotate(180deg);
+}
+
+.convert-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--accent-orange), #D35400);
+  color: white;
+  border: none;
+  padding: 1.2rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: var(--corner-radius);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.convert-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(242, 101, 34, 0.4);
+}
+
+.convert-btn:active {
+  transform: translateY(0);
+}
+
+/* Result Area */
+.result-container {
+  margin-top: 2rem;
+}
+
+.result-value {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.rate-info {
+  color: var(--text-gray);
+  font-size: 0.9rem;
+}
+
+/* Rates Table */
+.rates-table-card {
+  background-color: var(--card-color);
+  border-radius: var(--corner-radius);
+  padding: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  margin-bottom: 0.5rem;
+}
+
+.table-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+}
+
+.table-row:nth-child(even) {
+  background-color: var(--bg-color);
+}
+
+.cur-code {
+  font-weight: 600;
+}
+
+.cur-rate {
+  color: var(--accent-blue);
+  font-weight: 700;
+}
+
+/* Footer */
+footer {
+  margin-top: auto;
+  padding: 2rem 0;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-gray);
+  font-size: 0.85rem;
+}
+
+.refresh-btn {
+  background-color: var(--accent-orange);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.3s;
+}
+
+.refresh-btn:hover {
+  opacity: 0.9;
+}
+
+/* Animations */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-result {
+  animation: countUp 0.4s ease-out forwards;
+}
+
+/* Loading Spinner */
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 1s ease-in-out infinite;
+  margin-right: 8px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Background Motif */
+body::before {
+  content: "";
+  position: fixed;
+  top: 10%;
+  right: -5%;
+  width: 600px;
+  height: 600px;
+  background-color: var(--accent-orange);
+  opacity: 0.1;
+  border-radius: 80px;
+  transform: rotate(45deg);
+  z-index: -1;
+}
